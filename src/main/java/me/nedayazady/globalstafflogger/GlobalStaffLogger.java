@@ -35,7 +35,7 @@ public class GlobalStaffLogger {
     public GlobalStaffLogger(ProxyServer server, Logger logger, @DataDirectory Path dataDirectory) {
         this.server = server;
         this.logger = logger;
-        this.spyManager = new SpyManager();
+        this.spyManager = new SpyManager(dataDirectory.resolve("toggles.json"), logger);
         this.configManager = new ConfigManager(dataDirectory);
     }
 

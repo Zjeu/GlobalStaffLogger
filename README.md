@@ -25,6 +25,7 @@ Staff members can toggle Spy mode to monitor live activity in real-time across t
 - `/spy cmd` - Toggle global command usage spy.
 - `/spy sw` - Toggle server switches/movement spy.
 - `/spy reload` or `/spyreload` - Reload `config.yml` and `messages.yml` configurations instantly.
+- Chat, command, and switch spy toggles are saved in `toggles.json` in the plugin data directory and restored after restarts. A toggle is removed on login if the player no longer has its corresponding permission, and log delivery always requires that permission.
 
 ### 5. Advanced Color & Formatting Support
 Seamlessly supports both MiniMessage and Legacy color formatting together:

@@ -1,6 +1,7 @@
 package me.nedayazady.globalstafflogger.listener;
 
 import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.connection.PostLoginEvent;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
 import com.velocitypowered.api.event.player.ServerConnectedEvent;
@@ -28,6 +29,16 @@ public class PlayerListener {
         this.server = server;
         this.configManager = configManager;
         this.logger = logger;
+    }
+
+    @Subscribe
+    public void onPostLogin(PostLoginEvent event) {
+        Player player = event.getPlayer();
+        spyManager.retainPermittedToggles(
+                player.getUniqueId(),
+                player.hasPermission("nedayazady.spy.chat"),
+                player.hasPermission("nedayazady.spy.cmd"),
+                player.hasPermission("nedayazady.spy.sw"));
     }
 
     @Subscribe
